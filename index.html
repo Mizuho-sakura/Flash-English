@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英単語クイズ</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="favicon.ico"/>
+</head>
+<body>
+<div id="app">
+
+  <!-- =============================== -->
+  <!--  タイトル画面                   -->
+  <!-- =============================== -->
+  <section id="title-screen" class="screen">
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-body">
+
+        <span class="title-tag">ENGLISH QUIZ</span>
+
+        <h1 class="title-heading">
+          英単語クイズ
+          <span>Vocabulary Training</span>
+        </h1>
+
+        <div class="rules">
+          <div class="rule-item">
+            <span class="rule-dot"></span>
+            英単語を見て、正しい日本語を4択で選ぼう
+          </div>
+          <div class="rule-item">
+            <span class="rule-dot"></span>
+            全10問・難易度によって制限時間が変わる
+          </div>
+          <div class="rule-item">
+            <span class="rule-dot"></span>
+            連続正解でコンボボーナス
+          </div>
+        </div>
+
+        <button id="start-btn" class="btn-primary">はじめる</button>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================== -->
+  <!--  難易度選択画面                  -->
+  <!-- =============================== -->
+  <section id="difficulty-screen" class="screen">
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-body">
+
+        <p class="section-label">STEP 1</p>
+        <h2 class="section-heading">難易度を選んでください</h2>
+
+        <div class="difficulty-list">
+
+          <button class="difficulty-btn" data-difficulty="easy">
+            <div class="diff-bars">
+              <div class="diff-bar"></div>
+              <div class="diff-bar"></div>
+              <div class="diff-bar"></div>
+            </div>
+            <div>
+              <div class="diff-name">Easy</div>
+              <div class="diff-desc">基礎単語・ゆっくり考えられる</div>
+            </div>
+            <div class="diff-time">
+              <div class="diff-time-num">20</div>
+              <span class="diff-time-label">秒 / 問</span>
+            </div>
+          </button>
+
+          <button class="difficulty-btn" data-difficulty="normal">
+            <div class="diff-bars">
+              <div class="diff-bar"></div>
+              <div class="diff-bar"></div>
+              <div class="diff-bar"></div>
+            </div>
+            <div>
+              <div class="diff-name">Normal</div>
+              <div class="diff-desc">中学レベル・標準的な時間</div>
+            </div>
+            <div class="diff-time">
+              <div class="diff-time-num">15</div>
+              <span class="diff-time-label">秒 / 問</span>
+            </div>
+          </button>
+
+          <button class="difficulty-btn" data-difficulty="hard">
+            <div class="diff-bars">
+              <div class="diff-bar"></div>
+              <div class="diff-bar"></div>
+              <div class="diff-bar"></div>
+            </div>
+            <div>
+              <div class="diff-name">Hard</div>
+              <div class="diff-desc">応用単語・素早い判断が必要</div>
+            </div>
+            <div class="diff-time">
+              <div class="diff-time-num">10</div>
+              <span class="diff-time-label">秒 / 問</span>
+            </div>
+          </button>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================== -->
+  <!--  クイズ画面                     -->
+  <!-- =============================== -->
+  <section id="quiz-screen" class="screen">
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-body">
+
+        <!-- ヘッダー -->
+        <div class="quiz-header">
+          <span class="quiz-qnum" id="question-number">Q1 / 10</span>
+          <span class="quiz-score-wrap">スコア <strong id="current-score">0</strong></span>
+        </div>
+
+        <!-- 進行バー（ドット） -->
+        <div class="progress-dots" id="progress-dots"></div>
+
+        <!-- タイマー -->
+        <div class="timer-wrap">
+          <div class="timer-track">
+            <div id="timer-bar"></div>
+          </div>
+          <span id="timer-count">20</span>
+        </div>
+
+        <!-- コンボ -->
+        <div id="combo-display">コンボ継続中</div>
+
+        <!-- 英単語 -->
+        <div class="word-box">
+          <p id="quiz-word">apple</p>
+        </div>
+
+        <!-- 選択肢（A/B/C/D は CSS ::before で表示） -->
+        <div id="choices-container">
+          <button class="choice-btn" data-label="A" data-index="0">選択肢1</button>
+          <button class="choice-btn" data-label="B" data-index="1">選択肢2</button>
+          <button class="choice-btn" data-label="C" data-index="2">選択肢3</button>
+          <button class="choice-btn" data-label="D" data-index="3">選択肢4</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- フィードバックバナー -->
+    <div id="feedback-panel">
+      <span id="feedback-title">正解</span>
+      <span id="feedback-sub">+10 点</span>
+    </div>
+
+  </section>
+
+
+  <!-- =============================== -->
+  <!--  結果画面                       -->
+  <!-- =============================== -->
+  <section id="result-screen" class="screen">
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-body">
+
+        <p class="result-label">RESULT</p>
+
+        <div class="result-score-block">
+          <span id="final-score">0</span>
+          <span class="result-score-unit">点</span>
+        </div>
+
+        <p id="result-message">よくできました</p>
+
+        <div class="result-stats">
+          <div class="stat-row">
+            <span class="stat-key">正解数</span>
+            <span class="stat-val" id="correct-count">0 / 10</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-key">正解率</span>
+            <span class="stat-val" id="accuracy-rate">0%</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-key">難易度</span>
+            <span class="stat-val" id="result-difficulty">—</span>
+          </div>
+        </div>
+
+        <div class="result-buttons">
+          <button id="retry-btn" class="btn-primary">もう一度チャレンジする</button>
+          <button id="title-btn" class="btn-secondary">タイトルへ戻る</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div><!-- /#app -->
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
